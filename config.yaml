@@ -1,0 +1,14 @@
+oauth2:
+    jwks_url: "https://YOUR_DOMAIN/.well-known/jwks.json"
+    audience: "YOUR_AUDIENCE"
+    issuer: "YOUR_ISSUER"
+allowed_users:
+    - "user1@example.com"
+    - "user2@example.com"
+allowed_commands:
+    - name: "ls"
+      allowed_args: ["-l", "-a"]
+    - name: "echo"
+      allowed_args: []
+    - name: "cat"
+      allowed_args: []
