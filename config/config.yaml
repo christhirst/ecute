@@ -12,7 +12,7 @@ allowed_users:
 allowed_commands:
     - name: "ls"
       allowed_args: ["-l", "-a"]
-    - name: "echo"
+    - name: "pwd"
       allowed_args: []
     - name: "cat"
       allowed_args: []

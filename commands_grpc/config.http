@@ -5,6 +5,16 @@ proto < ../command_executor.proto
 @basic_auth=Basic YWRtaW46Y2hhbmdlLW1l
 
 
+### ExecuteCommand - basic auth smoke test
+GRPC {{host}}/commandexecutor.CommandExecutor/ExecuteCommand
+Authorization: {{basic_auth}}
+
+{
+  "command": "echo",
+  "args": ["basic auth works"]
+}
+
+
 ### ExecuteCommand - ls
 GRPC {{host}}/commandexecutor.CommandExecutor/ExecuteCommand
 Authorization: {{basic_auth}}
@@ -20,8 +30,8 @@ GRPC {{host}}/commandexecutor.CommandExecutor/ExecuteCommand
 Authorization: {{basic_auth}}
 
 {
-  "command": "echo",
-  "args": ["hello from grpc"]
+  "command": "which",
+  "args": []
 }
 
 

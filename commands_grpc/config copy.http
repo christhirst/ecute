@@ -1,0 +1,44 @@
+proto < ../command_executor.proto
+
+@host=[::1]:50051
+@jwt_token=test
+
+
+### ExecuteCommand - ls
+GRPC {{host}}/commandexecutor.CommandExecutor/ExecuteCommand
+Authorization: Bearer {{jwt_token}}
+
+{
+  "command": "ls",
+  "args": ["-l"]
+}
+
+
+### ExecuteCommand - echo
+GRPC {{host}}/commandexecutor.CommandExecutor/ExecuteCommand
+Authorization: Bearer {{jwt_token}}
+
+{
+  "command": "echo",
+  "args": ["hello from grpc"]
+}
+
+
+### ExecuteCommand - rejected command
+GRPC {{host}}/commandexecutor.CommandExecutor/ExecuteCommand
+Authorization: Bearer {{jwt_token}}
+
+{
+  "command": "pwd",
+  "args": []
+}
+
+
+### ExecuteCommand - rejected arg
+GRPC {{host}}/commandexecutor.CommandExecutor/ExecuteCommand
+Authorization: Bearer {{jwt_token}}
+
+{
+  "command": "ls",
+  "args": ["-la"]
+}
