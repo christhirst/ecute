@@ -2,7 +2,11 @@ oauth2:
     jwks_url: "https://YOUR_DOMAIN/.well-known/jwks.json"
     audience: "YOUR_AUDIENCE"
     issuer: "YOUR_ISSUER"
+basic_auth:
+    username: "admin"
+    password: "change-me"
 allowed_users:
+    - "admin"
     - "user1@example.com"
     - "user2@example.com"
 allowed_commands:
